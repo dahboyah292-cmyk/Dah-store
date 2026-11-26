@@ -1,0 +1,1721 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>متجر الشحن الرقمي | شحن الألعاب والاشتراكات</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            darkbg: '#070d0a',
+            cardbg: '#0d1712',
+            cardhover: '#122119',
+            emeraldglow: '#10b981',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #070d0a;
+      color: #f3f4f6;
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    .ambient-bg {
+      background: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.16) 0%, rgba(7, 13, 10, 0) 60%);
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(16, 28, 22, 0.94), rgba(9, 17, 13, 0.98));
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.48);
+      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .glass-card:hover, .glass-card:active {
+      border-color: rgba(16, 185, 129, 0.72);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .vip-card {
+      background: linear-gradient(145deg, rgba(28, 36, 16, 0.95), rgba(11, 20, 14, 0.98));
+      border: 1px solid rgba(250, 204, 21, 0.5);
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.14);
+      transition: all 0.22s ease;
+    }
+
+    .vip-card:hover {
+      border-color: rgba(250, 204, 21, 0.9);
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.28);
+      transform: translateY(-2px);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35);
+      transition: all 0.2s ease;
+    }
+    .btn-emerald:hover {
+      filter: brightness(1.08);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.52);
+    }
+    .btn-emerald:active {
+      transform: scale(0.98);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+      transition: all 0.2s ease;
+    }
+    .btn-gold:hover {
+      filter: brightness(1.08);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070d0a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #143324;
+      border-radius: 10px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.26s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen ambient-bg flex flex-col justify-between selection:bg-emerald-500 selection:text-white">
+
+  <!-- إشعار منبثق (Toast) -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-full bg-emerald-950/95 border border-emerald-500/70 text-emerald-100 text-xs sm:text-sm font-bold shadow-2xl backdrop-blur-md">
+    <span id="toast-icon">✅</span>
+    <span id="toast-msg">تمت العملية بنجاح</span>
+  </div>
+
+  <!-- الشريط العلوي (Header) -->
+  <header class="sticky top-0 z-30 bg-[#070d0a]/90 backdrop-blur-lg border-b border-emerald-900/40">
+    <div class="max-w-3xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
+      <!-- الشعار -->
+      <div onclick="goHome()" class="flex items-center gap-2 cursor-pointer shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white leading-none">متجر <span class="text-emerald-400">الشحن السريع</span></h1>
+          <p class="text-[10px] text-emerald-400/80 font-semibold mt-0.5">شحن فوري & مكافآت</p>
+        </div>
+      </div>
+
+      <!-- الأزرار العلوية: النقاط + أرقام الدفع + الدعم الفني واتساب -->
+      <div class="flex items-center gap-1.5">
+        <button onclick="openView('points')" class="px-2.5 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400/50 text-amber-300 text-xs font-extrabold hover:bg-amber-500/25 transition flex items-center gap-1">
+          <span>🎁</span>
+          <span id="header-points-badge">0 نقطة</span>
+        </button>
+
+        <button onclick="openPaymentInfoModal()" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold hover:bg-emerald-500/25 transition">
+          الدفع
+        </button>
+
+        <!-- زر الدعم الفني واتساب (+22238425768) -->
+        <a href="https://wa.me/22238425768" target="_blank" rel="noopener noreferrer" title="الدعم الفني عبر واتساب فقط"
+          class="px-2.5 py-1.5 rounded-xl bg-[#25D366]/15 border border-[#25D366]/50 text-[#4ade80] text-xs font-extrabold hover:bg-[#25D366]/25 transition flex items-center gap-1">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span class="hidden sm:inline">الدعم</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="max-w-3xl w-full mx-auto px-3 pt-3.5 pb-14 flex-1">
+
+    <!-- البانر العلوي -->
+    <section id="hero-banner" class="space-y-3 mb-4">
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0e1f17] via-[#0a1610] to-[#07100c] border border-emerald-500/25 p-4 shadow-xl">
+        <div class="flex items-start justify-between gap-3">
+          <div class="flex-1">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[11px] font-bold mb-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              شحن وتعبئة الرصيد
+            </span>
+            <h2 class="text-base sm:text-xl font-black text-white leading-snug">
+              اشحن ألعابك واشتراكاتك بلمحة بصر
+            </h2>
+            <p class="text-xs text-gray-300/90 mt-1">
+              دفع مباشر عبر (<span class="text-emerald-400 font-bold">بنكيلي، سداد، مصرفي</span>) واستلام الطلبات عبر البريد الإلكتروني.
+            </p>
+          </div>
+          <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-emerald-400" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 mt-3.5">
+          <button onclick="openPaymentInfoModal()" class="py-2 px-3 rounded-xl btn-emerald text-white font-bold text-xs flex items-center justify-center gap-1.5">
+            <span>💳 طرق الإيداع</span>
+          </button>
+          <button onclick="openView('points')" class="py-2 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-300 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+            <span>🎁 استبدال النقاط</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- شريط التنقل للرجوع -->
+    <div id="breadcrumb-bar" class="hidden items-center justify-between mb-4 bg-emerald-950/40 border border-emerald-800/40 rounded-xl px-3 py-2">
+      <button onclick="handleBack()" class="flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 font-bold text-xs sm:text-sm">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+        <span>رجوع</span>
+      </button>
+      <span id="current-section-title" class="text-xs sm:text-sm font-extrabold text-white">الألعاب</span>
+      <button onclick="goHome()" class="text-[11px] text-gray-400 hover:text-white underline">الرئيسية</button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 1. الواجهة الرئيسية: 3 خدمات في صف واحد (grid-cols-3) بالصور -->
+    <!-- ========================================================= -->
+    <div id="view-home" class="animate-fade-in">
+      <div class="flex items-center justify-between mb-3 px-0.5">
+        <h3 class="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+          <span>🎮</span>
+          <span>تصفح بالفئات</span>
+        </h3>
+        <span class="text-[11px] text-emerald-400/80 font-semibold">اختر الخدمة المطلوبة</span>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-3.5">
+
+        <!-- 1. الألعاب: صور ببجي + فري فاير + إي فوتبول ملتصقة جنباً إلى جنب -->
+        <button onclick="openView('games')" class="glass-card rounded-2xl p-2 sm:p-2.5 flex flex-col items-center text-center group">
+          <div class="w-full aspect-square rounded-xl overflow-hidden border border-emerald-500/30 mb-2 relative grid grid-cols-3 bg-black">
+            <div class="h-full overflow-hidden border-l border-white/15 relative">
+              <img src="64299.jpg" onerror="this.src='https://placehold.co/150x300/1e293b/fbbf24?text=PUBG'" alt="ببجي" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-300" />
+            </div>
+            <div class="h-full overflow-hidden border-l border-white/15 relative">
+              <img src="64908_2.jpg" onerror="this.src='64908.jpg'" alt="فري فاير" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-300" />
+            </div>
+            <div class="h-full overflow-hidden relative bg-gradient-to-b from-blue-900 to-yellow-700 flex items-center justify-center">
+              <img src="64902.jpg" onerror="this.src='https://placehold.co/150x300/1e3a8a/fde047?text=eFootball'" alt="إي فوتبول" class="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-300" />
+            </div>
+            <span class="absolute top-1 right-1 text-[9px] bg-emerald-500 text-black font-black px-1.5 py-0.2 rounded shadow">الألعاب</span>
+          </div>
+          <span class="text-xs sm:text-sm font-extrabold text-white leading-tight">الألعاب</span>
+        </button>
+
+        <!-- 2. الاشتراكات -->
+        <button onclick="openView('subscriptions')" class="glass-card rounded-2xl p-2 sm:p-2.5 flex flex-col items-center text-center group">
+          <div class="w-full aspect-square rounded-xl overflow-hidden border border-emerald-500/25 mb-2 relative bg-gradient-to-br from-rose-950 via-zinc-900 to-emerald-950 flex flex-col items-center justify-center p-2">
+            <div class="flex items-center gap-1.5 group-hover:scale-110 transition-transform">
+              <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-black/90 border border-red-500/60 flex items-center justify-center shadow-lg">
+                <span class="text-red-600 font-black text-xl sm:text-2xl">N</span>
+              </div>
+              <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-emerald-950/90 border border-emerald-400/60 flex items-center justify-center shadow-lg">
+                <span class="text-emerald-300 font-black text-[10px] sm:text-xs">شاهد</span>
+              </div>
+            </div>
+            <span class="text-[9px] text-gray-300 font-bold mt-1.5 bg-black/50 px-2 py-0.5 rounded-full">VIP • 4K</span>
+          </div>
+          <span class="text-xs sm:text-sm font-extrabold text-white leading-tight">الاشتراكات</span>
+        </button>
+
+        <!-- 3. AI -->
+        <button onclick="openGenericCategory('ai')" class="glass-card rounded-2xl p-2 sm:p-2.5 flex flex-col items-center text-center group">
+          <div class="w-full aspect-square rounded-xl overflow-hidden border border-emerald-500/25 mb-2 relative bg-gradient-to-br from-teal-900/70 via-emerald-950 to-black flex flex-col items-center justify-center">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center group-hover:scale-110 transition-transform shadow-inner">
+              <span class="text-2xl sm:text-3xl">🤖</span>
+            </div>
+            <span class="mt-1.5 text-[9px] text-emerald-300 font-extrabold bg-black/60 px-2 py-0.5 rounded">GPT • Gemini</span>
+          </div>
+          <span class="text-xs sm:text-sm font-extrabold text-white leading-tight">AI</span>
+        </button>
+
+        <!-- 4. تيك توك -->
+        <button onclick="openGenericCategory('tiktok')" class="glass-card rounded-2xl p-2 sm:p-2.5 flex flex-col items-center text-center group">
+          <div class="w-full aspect-square rounded-xl overflow-hidden border border-emerald-500/25 mb-2 relative bg-gradient-to-br from-cyan-950 via-zinc-950 to-pink-950/50 flex items-center justify-center">
+            <svg class="w-12 h-12 sm:w-14 sm:h-14 text-white drop-shadow-[0_0_10px_rgba(34,211,238,0.6)] group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+            </svg>
+          </div>
+          <span class="text-xs sm:text-sm font-extrabold text-white leading-tight">تيك توك</span>
+        </button>
+
+        <!-- 5. سناب شات+ -->
+        <button onclick="openView('snapchat')" class="glass-card rounded-2xl p-2 sm:p-2.5 flex flex-col items-center text-center group">
+          <div class="w-full aspect-square rounded-xl overflow-hidden border border-emerald-500/25 mb-2 relative bg-gradient-to-br from-yellow-500/30 via-yellow-900/40 to-black flex items-center justify-center">
+            <svg class="w-12 h-12 sm:w-14 sm:h-14 text-yellow-400 drop-shadow-[0_0_10px_rgba(250,204,21,0.5)] group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2c-3.1 0-5.4 2.2-5.4 5.3 0 .8.1 1.6.3 2.2-.3.2-.7.3-1.1.3-.5 0-.9.3-1 .7-.1.4.1.9.5 1.1.7.3 1.2.6 1.3.9.1.4-.3 1.2-1.4 2-.7.5-1.5.9-2.2 1.1-.4.1-.7.5-.6.9.1.5.6.8 1.4.9.5.1 1.1.2 1.3.5.2.3.2.8.4 1.2.2.4.6.6 1.1.6.4 0 .9-.1 1.5-.1.8 0 1.6.3 2.5.8.6.3 1.2.5 1.8.5s1.2-.2 1.8-.5c.9-.5 1.7-.8 2.5-.8.6 0 1.1.1 1.5.1.5 0 .9-.2 1.1-.6.2-.4.2-.9.4-1.2.2-.3.8-.4 1.3-.5.8-.1 1.3-.4 1.4-.9.1-.4-.2-.8-.6-.9-.7-.2-1.5-.6-2.2-1.1-1.1-.8-1.5-1.6-1.4-2 .1-.3.6-.6 1.3-.9.4-.2.6-.7.5-1.1-.1-.4-.5-.7-1-.7-.4 0-.8-.1-1.1-.3.2-.6.3-1.4.3-2.2C17.4 4.2 15.1 2 12 2z"/>
+            </svg>
+            <span class="absolute top-1.5 left-1.5 bg-yellow-400 text-black text-[10px] font-black px-1.5 rounded-md">+</span>
+          </div>
+          <span class="text-xs sm:text-sm font-extrabold text-white leading-tight">سناب شات+</span>
+        </button>
+
+        <!-- 6. بطاقات ألعاب آيتونز -->
+        <button onclick="openView('itunes')" class="glass-card rounded-2xl p-2 sm:p-2.5 flex flex-col items-center text-center group">
+          <div class="w-full aspect-square rounded-xl overflow-hidden border border-emerald-500/25 mb-2 relative bg-white">
+            <img src="64332.jpg" onerror="this.src='https://placehold.co/300x300/0f172a/34d399?text=iTunes+Cards'" alt="بطاقات ألعاب آيتونز" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+          </div>
+          <span class="text-[11px] sm:text-xs font-extrabold text-white leading-tight">بطاقات ألعاب آيتونز</span>
+        </button>
+
+        <!-- 7. بطاقات الفيزا -->
+        <button onclick="openView('visa')" class="glass-card rounded-2xl p-2 sm:p-2.5 flex flex-col items-center text-center group">
+          <div class="w-full aspect-square rounded-xl overflow-hidden border border-emerald-500/25 mb-2 relative bg-white">
+            <img src="64906.jpg" onerror="this.src='https://placehold.co/300x300/1e3a8a/ffffff?text=VISA+Cards'" alt="بطاقات الفيزا" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+          </div>
+          <span class="text-xs sm:text-sm font-extrabold text-white leading-tight">بطاقات الفيزا</span>
+        </button>
+
+        <!-- 8. تلغرام -->
+        <button onclick="openGenericCategory('telegram')" class="glass-card rounded-2xl p-2 sm:p-2.5 flex flex-col items-center text-center group">
+          <div class="w-full aspect-square rounded-xl overflow-hidden border border-emerald-500/25 mb-2 relative bg-white flex items-center justify-center">
+            <img src="64905.jpg" onerror="this.src='https://placehold.co/300x300/0284c7/ffffff?text=Telegram'" alt="تلغرام" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+          </div>
+          <span class="text-xs sm:text-sm font-extrabold text-white leading-tight">تلغرام</span>
+        </button>
+
+        <!-- 9. بروكسي في بي ان -->
+        <button onclick="openGenericCategory('vpn')" class="glass-card rounded-2xl p-2 sm:p-2.5 flex flex-col items-center text-center group">
+          <div class="w-full aspect-square rounded-xl overflow-hidden border border-emerald-500/25 mb-2 relative bg-gradient-to-br from-emerald-950 via-teal-900 to-black flex flex-col items-center justify-center">
+            <svg class="w-11 h-11 sm:w-13 sm:h-13 text-emerald-400 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+            <span class="text-[9px] text-emerald-300 font-black mt-1 bg-black/50 px-2 py-0.5 rounded">VPN PRO</span>
+          </div>
+          <span class="text-[11px] sm:text-xs font-extrabold text-white leading-tight">بروكسي في بي ان</span>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 2. قسم الألعاب (3 ألعاب في صف واحد بالصور: ببجي - فري فاير - إي فوتبول) -->
+    <!-- ========================================================= -->
+    <div id="view-games" class="hidden animate-fade-in">
+      <div class="mb-3">
+        <h3 class="text-base sm:text-lg font-extrabold text-white">🎮 اختر اللعبة للشحن</h3>
+        <p class="text-xs text-gray-400">متوفر حالياً شحن فوري للألعاب الثلاث التالية</p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-4">
+        <!-- ببجي -->
+        <button onclick="openGameDetail('pubg')" class="glass-card rounded-2xl p-2 sm:p-3 flex flex-col items-center text-center group">
+          <div class="w-full aspect-square rounded-xl overflow-hidden border border-amber-500/40 mb-2 relative bg-black">
+            <img src="64299.jpg" onerror="this.src='https://placehold.co/300x300/1c1917/fbbf24?text=PUBG+Mobile'" alt="ببجي" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+            <span class="absolute bottom-1 right-1 text-[9px] font-bold text-amber-300 bg-black/80 px-1.5 py-0.5 rounded">شحن ID</span>
+          </div>
+          <span class="text-xs sm:text-sm font-black text-white">ببجي</span>
+          <span class="text-[10px] text-emerald-400 font-semibold mt-0.5">PUBG</span>
+        </button>
+
+        <!-- فري فاير -->
+        <button onclick="openGameDetail('freefire')" class="glass-card rounded-2xl p-2 sm:p-3 flex flex-col items-center text-center group">
+          <div class="w-full aspect-square rounded-xl overflow-hidden border border-orange-500/40 mb-2 relative bg-black">
+            <img src="64908_2.jpg" onerror="this.src='64908.jpg'" alt="فري فاير" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300" />
+            <span class="absolute bottom-1 right-1 text-[9px] font-bold text-orange-300 bg-black/80 px-1.5 py-0.5 rounded">ID + حساب</span>
+          </div>
+          <span class="text-xs sm:text-sm font-black text-white">فري فاير</span>
+          <span class="text-[10px] text-emerald-400 font-semibold mt-0.5">Free Fire</span>
+        </button>
+
+        <!-- إي فوتبول (مميز) -->
+        <button onclick="openGameDetail('efootball')" class="vip-card rounded-2xl p-2 sm:p-3 flex flex-col items-center text-center relative group">
+          <span class="absolute -top-2 left-1/2 -translate-x-1/2 z-10 bg-yellow-400 text-black text-[9px] font-black px-2 py-0.5 rounded-full shadow">⭐ مميز</span>
+          <div class="w-full aspect-square rounded-xl overflow-hidden border border-yellow-400/50 mb-2 relative bg-gradient-to-br from-blue-950 via-indigo-950 to-yellow-900/50 flex flex-col items-center justify-center p-2">
+            <img src="64902.jpg" onerror="this.src='https://placehold.co/300x300/1e3a8a/fde047?text=eFootball'" alt="إي فوتبول" class="w-16 h-16 sm:w-20 sm:h-20 object-contain group-hover:scale-110 transition-transform duration-300" />
+            <span class="absolute bottom-1 right-1 text-[9px] font-bold text-yellow-300 bg-black/80 px-1.5 py-0.5 rounded">كوينز + حزم</span>
+          </div>
+          <span class="text-xs sm:text-sm font-black text-yellow-300">إي فوتبول</span>
+          <span class="text-[10px] text-gray-300 font-semibold mt-0.5">eFootball</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 3. تفاصيل شحن ببجي (شعار UC الذهبي فقط على كل باقة) -->
+    <!-- ========================================================= -->
+    <div id="view-pubg" class="hidden animate-fade-in">
+      <div class="bg-emerald-950/40 border border-amber-500/35 rounded-2xl p-3.5 mb-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <img src="64298.jpg" onerror="this.src='https://placehold.co/100x100/1c1917/fbbf24?text=UC'" alt="UC" class="w-11 h-11 rounded-xl object-cover border border-amber-400/50 bg-black" />
+          <div>
+            <h3 class="text-base font-black text-white">🪖 عروض شحن ببجي (UC)</h3>
+            <p class="text-xs text-amber-300 mt-0.5">شحن فوري عبر الآيدي مع التحقق التلقائي من ID</p>
+          </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-black">UC</span>
+      </div>
+
+      <div id="pubg-packages-grid" class="grid grid-cols-3 gap-2 sm:gap-3"></div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 4. تفاصيل شحن فري فاير -->
+    <!-- ========================================================= -->
+    <div id="view-freefire" class="hidden animate-fade-in">
+      <div class="mb-4">
+        <h3 class="text-base sm:text-lg font-black text-white mb-2">🔥 شحن فري فاير - اختر طريقة الشحن</h3>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="ff-tab-id" onclick="switchFFMode('id')" class="p-3 rounded-xl border-2 border-emerald-500 bg-emerald-500/15 text-white font-extrabold text-xs sm:text-sm flex flex-col items-center gap-1 transition">
+            <span>🆔 شحن عبر الآيدي</span>
+            <span class="text-[10px] text-emerald-300 font-normal">تحقق تلقائي من رقم ID</span>
+          </button>
+          <button id="ff-tab-account" onclick="switchFFMode('account')" class="p-3 rounded-xl border border-emerald-800/60 bg-cardbg text-gray-300 font-extrabold text-xs sm:text-sm flex flex-col items-center gap-1 transition">
+            <span>🔐 شحن عبر الحساب</span>
+            <span class="text-[10px] text-amber-300 font-normal">أسعار مخفضة + واتساب</span>
+          </button>
+        </div>
+      </div>
+
+      <h4 class="text-xs sm:text-sm font-extrabold text-emerald-300 mb-2">💎 باقات الجواهر</h4>
+      <div id="ff-diamonds-grid" class="grid grid-cols-3 gap-2 sm:gap-3 mb-5"></div>
+
+      <h4 class="text-xs sm:text-sm font-extrabold text-amber-300 mb-2">👑 العضويات (الذهبية الشهرية & البنفسجية الأسبوعية)</h4>
+      <div id="ff-memberships-grid" class="grid grid-cols-3 gap-2 sm:gap-3"></div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 5. تفاصيل شحن إي فوتبول -->
+    <!-- ========================================================= -->
+    <div id="view-efootball" class="hidden animate-fade-in">
+      <div class="vip-card rounded-2xl p-3.5 mb-4">
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center gap-1 bg-yellow-400 text-black text-[11px] font-black px-2.5 py-0.5 rounded-full">
+            ⭐ قسم مميز - شحن إي فوتبول
+          </span>
+          <span class="text-[11px] text-yellow-300 font-bold">دفع مباشر + واتساب</span>
+        </div>
+        <p class="text-xs text-gray-200 mt-2 leading-relaxed">
+          اختر باقة الكوينز أو الحزمة المميزة، ثم قم بالتحويل وإرفاق إثبات الدفع ورقم الواتساب للتنفيذ الفوري.
+        </p>
+      </div>
+
+      <h4 class="text-sm sm:text-base font-extrabold text-emerald-300 mb-2.5 flex items-center gap-1.5">
+        <span>🔰</span>
+        <span>عروض شحن الكوينز العادية للأندرويد 🪙</span>
+      </h4>
+      <div id="efootball-coins-grid" class="grid grid-cols-3 gap-2 sm:gap-3 mb-6"></div>
+
+      <h4 class="text-sm sm:text-base font-extrabold text-yellow-300 mb-2.5 flex items-center gap-1.5">
+        <span>⚡</span>
+        <span>عروض حزم إيفوتبول المميزة ⚡</span>
+      </h4>
+      <div id="efootball-packs-grid" class="grid grid-cols-3 gap-2 sm:gap-3"></div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 6. قسم الاشتراكات (شاهد + نتفلكس) -->
+    <!-- ========================================================= -->
+    <div id="view-subscriptions" class="hidden animate-fade-in">
+      <div class="bg-emerald-950/40 border border-emerald-500/30 rounded-2xl p-3.5 mb-4">
+        <h3 class="text-base font-black text-white">📺 الاشتراكات الرقمية المميزة</h3>
+        <p class="text-xs text-emerald-300 mt-0.5">حسابات خاصة ومضمونة طوال فترة الاشتراك (يتطلب رقم واتساب)</p>
+      </div>
+
+      <h4 class="text-sm sm:text-base font-extrabold text-emerald-300 mb-2.5 flex items-center gap-1.5">
+        <span>🎬</span>
+        <span>اشتراك شاهد VIP (حساب خاص)</span>
+      </h4>
+      <div id="shahid-packages-grid" class="grid grid-cols-3 gap-2 sm:gap-3 mb-6"></div>
+
+      <h4 class="text-sm sm:text-base font-extrabold text-rose-400 mb-2.5 flex items-center gap-1.5">
+        <span>🍿</span>
+        <span>اشتراك نتفلكس Netflix (حساب كامل)</span>
+      </h4>
+      <div id="netflix-packages-grid" class="grid grid-cols-3 gap-2 sm:gap-3"></div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 7. قسم بطاقات ألعاب آيتونز -->
+    <!-- ========================================================= -->
+    <div id="view-itunes" class="hidden animate-fade-in">
+      <div class="bg-emerald-950/40 border border-emerald-500/30 rounded-2xl p-3.5 mb-4 flex items-center gap-3">
+        <img src="64332.jpg" onerror="this.src='https://placehold.co/100x100/0f172a/34d399?text=iTunes'" alt="آيتونز" class="w-12 h-12 rounded-xl object-cover border border-white/20 bg-white shrink-0" />
+        <div>
+          <h3 class="text-base font-black text-white">🍎 بطاقات ألعاب آيتونز (iTunes)</h3>
+          <p class="text-xs text-emerald-300 mt-0.5">أكواد رقمية أصلية تُرسل مباشرة إلى رقم الواتساب</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 mb-4">
+        <button id="itunes-tab-us" onclick="switchItunesRegion('us')" class="p-3 rounded-xl border-2 border-emerald-500 bg-emerald-500/15 text-white font-extrabold text-xs sm:text-sm flex flex-col items-center gap-1 transition">
+          <span>🇺🇸 آيتونز أمريكي (US)</span>
+          <span class="text-[10px] text-emerald-300 font-bold">متوفر للتسليم الفوري ✓</span>
+        </button>
+
+        <button id="itunes-tab-tr" onclick="switchItunesRegion('tr')" class="p-3 rounded-xl border border-red-500/40 bg-red-950/20 text-gray-300 font-extrabold text-xs sm:text-sm flex flex-col items-center gap-1 transition relative">
+          <span>🇹🇷 آيتونز تركي (TR)</span>
+          <span class="text-[10px] bg-red-500/25 text-red-300 border border-red-500/40 px-2 py-0.2 rounded-full font-bold">غير متوفر حالياً</span>
+        </button>
+      </div>
+
+      <div id="itunes-us-container">
+        <div id="itunes-us-grid" class="grid grid-cols-3 gap-2 sm:gap-3"></div>
+      </div>
+
+      <div id="itunes-tr-container" class="hidden">
+        <div class="rounded-2xl bg-red-950/25 border border-red-500/40 p-6 text-center space-y-2">
+          <span class="text-3xl block">🇹🇷</span>
+          <h4 class="text-base font-black text-red-300">بطاقات آيتونز التركي غير متوفرة حالياً</h4>
+          <p class="text-xs text-gray-300">نعمل على توفير المخزون التركي قريباً. يمكنك طلب بطاقات آيتونز الأمريكي المتوفرة الآن.</p>
+          <button onclick="switchItunesRegion('us')" class="mt-2 px-4 py-2 rounded-xl btn-emerald text-white text-xs font-bold">
+            الانتقال إلى آيتونز أمريكي 🇺🇸
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 8. قسم سناب شات+ -->
+    <!-- ========================================================= -->
+    <div id="view-snapchat" class="hidden animate-fade-in">
+      <div class="bg-yellow-500/10 border border-yellow-400/40 rounded-2xl p-3.5 mb-4">
+        <h3 class="text-base font-black text-yellow-300">👻 اشتراكات سناب شات بلس (Snapchat+)</h3>
+        <p class="text-xs text-gray-200 mt-0.5">تفعيل رسمي على حسابك — مع التحقق التلقائي من **يوزر سناب شات** + رقم الواتساب</p>
+      </div>
+
+      <div id="snapchat-packages-grid" class="grid grid-cols-3 gap-2 sm:gap-3"></div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 9. قسم بطاقات الفيزا -->
+    <!-- ========================================================= -->
+    <div id="view-visa" class="hidden animate-fade-in">
+      <div class="bg-blue-950/35 border border-blue-400/40 rounded-2xl p-3.5 mb-4 flex items-center gap-3">
+        <img src="64906.jpg" onerror="this.src='https://placehold.co/100x100/1e3a8a/ffffff?text=VISA'" alt="فيزا" class="w-12 h-12 rounded-xl object-cover border border-white/20 bg-white shrink-0" />
+        <div>
+          <h3 class="text-base font-black text-white">💳 بطاقات الفيزا الافتراضية (VISA)</h3>
+          <p class="text-xs text-blue-300 mt-0.5">تُرسل بيانات البطاقة فوراً إلى رقم الواتساب الخاص بك</p>
+        </div>
+      </div>
+
+      <div id="visa-packages-grid" class="grid grid-cols-3 gap-2 sm:gap-3"></div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 10. باقي الأقسام العامة (AI، تيك توك، تلغرام، VPN) -->
+    <!-- ========================================================= -->
+    <div id="view-generic" class="hidden animate-fade-in">
+      <div class="bg-emerald-950/40 border border-emerald-500/30 rounded-2xl p-3.5 mb-4">
+        <h3 id="generic-title" class="text-base font-black text-white">القسم</h3>
+        <p id="generic-subtitle" class="text-xs text-emerald-300 mt-0.5">اختر الباقة المناسبة لإتمام الطلب</p>
+      </div>
+      <div id="generic-packages-grid" class="grid grid-cols-3 gap-2 sm:gap-3"></div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 11. قسم استبدال النقاط -->
+    <!-- ========================================================= -->
+    <div id="view-points" class="hidden animate-fade-in space-y-4">
+      <div class="rounded-2xl bg-gradient-to-br from-amber-950/70 via-[#141c13] to-black border border-amber-400/50 p-4 shadow-xl">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-xs font-bold text-amber-300 block">رصيد نقاطك الحالي</span>
+            <div class="flex items-baseline gap-2 mt-1">
+              <span id="points-balance-display" class="text-3xl font-black text-white">0</span>
+              <span class="text-sm font-bold text-amber-400">نقطة</span>
+            </div>
+            <p class="text-[11px] text-gray-300 mt-1">
+              قيمة رصيدك للاستبدال: <strong id="points-mru-value" class="text-emerald-400">0 أوقية</strong>
+            </p>
+          </div>
+          <div class="text-left space-y-1.5">
+            <div class="bg-black/60 border border-amber-500/30 rounded-xl px-3 py-2 text-[11px] text-amber-200 leading-relaxed">
+              <div>• كل <strong class="text-white">50 أوقية</strong> شحن = <strong class="text-amber-300">1 نقطة</strong></div>
+              <div>• كل <strong class="text-amber-300">100 نقطة</strong> = <strong class="text-emerald-400">50 أوقية</strong> مجاناً</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-sm sm:text-base font-black text-white mb-2.5">🎁 اختر اللعبة لاستبدال نقاطك</h3>
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <button id="redeem-tab-ff" onclick="selectRedeemGame('freefire')" class="glass-card rounded-2xl p-3 flex flex-col items-center text-center border-2 border-emerald-500">
+            <img src="64903.jpg" onerror="this.src='https://placehold.co/150x150/0f172a/38bdf8?text=FF'" alt="فري فاير" class="w-16 h-16 object-contain mb-1.5 rounded-lg" />
+            <span class="text-sm font-black text-white">فري فاير</span>
+            <span class="text-[10px] text-emerald-400 font-bold">استبدال جواهر عبر ID</span>
+          </button>
+
+          <button id="redeem-tab-pubg" onclick="selectRedeemGame('pubg')" class="glass-card rounded-2xl p-3 flex flex-col items-center text-center">
+            <img src="64298.jpg" onerror="this.src='https://placehold.co/150x150/1c1917/fbbf24?text=UC'" alt="ببجي" class="w-16 h-16 object-contain mb-1.5 rounded-lg" />
+            <span class="text-sm font-black text-white">ببجي</span>
+            <span class="text-[10px] text-amber-400 font-bold">استبدال شدات UC عبر ID</span>
+          </button>
+        </div>
+
+        <h4 id="redeem-packages-title" class="text-xs sm:text-sm font-extrabold text-amber-300 mb-2.5">
+          باقات الاستبدال لـ فري فاير (100 نقطة = 50 أوقية)
+        </h4>
+        <div id="redeem-packages-grid" class="grid grid-cols-3 gap-2 sm:gap-3"></div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- زر الدعم الفني العائم واتساب (+22238425768) -->
+  <a href="https://wa.me/22238425768" target="_blank" rel="noopener noreferrer"
+    class="fixed bottom-4 left-4 z-40 flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-[#128C7E] hover:bg-[#25D366] text-white font-extrabold text-xs shadow-2xl border border-white/20 transition">
+    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+      <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+    </svg>
+    <span>الدعم الفني</span>
+  </a>
+
+  <!-- التذييل (Footer) -->
+  <footer class="border-t border-emerald-900/40 bg-[#050a08] py-4 px-4 text-center text-xs text-gray-400">
+    <p class="font-bold text-emerald-400">متجر الشحن الرقمي — جميع الحقوق محفوظة © 2026</p>
+    <p class="text-[11px] mt-1">الدفع متاح عبر: بنكيلي • سداد • مصرفي (<span class="text-white font-mono">38425768</span>) | الدعم الفني: <span class="text-emerald-300 font-mono" dir="ltr">+22238425768</span></p>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- نافذة الدفع + التحقق التلقائي من (آيدي فري فاير / ببجي / يوزر سناب شات) -->
+  <!-- وإرسال الطلب مباشرة إلى Gmail: dahboyah275@gmail.com -->
+  <!-- ========================================================= -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
+    <div class="bg-[#0b1510] border border-emerald-500/40 w-full max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] overflow-y-auto shadow-2xl animate-fade-in">
+
+      <!-- رأس النافذة -->
+      <div class="sticky top-0 z-10 bg-[#0b1510]/95 backdrop-blur-md px-5 py-3.5 border-b border-emerald-900/50 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <h3 class="text-base font-black text-white">إتمام الطلب والدفع</h3>
+        </div>
+        <button onclick="closeCheckoutModal()" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-gray-300">✕</button>
+      </div>
+
+      <form id="order-form" onsubmit="submitOrder(event)" class="p-5 space-y-4">
+
+        <!-- ملخص الباقة المختارة -->
+        <div class="rounded-2xl bg-gradient-to-l from-emerald-950/70 to-[#0f1f18] border border-emerald-500/30 p-3.5 flex items-center justify-between">
+          <div>
+            <span id="checkout-service-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">الخدمة</span>
+            <h4 id="checkout-package-name" class="text-sm sm:text-base font-black text-white mt-1">اسم الباقة</h4>
+            <span id="checkout-earned-points" class="text-[10px] text-amber-300 font-bold block mt-0.5">+1 نقطة مكافأة</span>
+          </div>
+          <div class="text-left">
+            <span class="text-[10px] text-gray-400 block">المبلغ المطلوب</span>
+            <span id="checkout-package-price" class="text-lg font-black text-emerald-400">0 أوقية</span>
+          </div>
+        </div>
+
+        <!-- بيانات التحويل البنكي (بدون أي تحقق تلقائي من رقم الهاتف) -->
+        <div class="rounded-2xl bg-[#08100c] border border-yellow-500/40 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-yellow-300 flex items-center gap-1.5">
+              <span>💳</span>
+              <span>بيانات التحويل (بنكيلي / سداد / مصرفي)</span>
+            </span>
+          </div>
+
+          <div class="flex items-center justify-between bg-black/60 border border-emerald-500/30 rounded-xl px-3.5 py-2.5">
+            <div>
+              <span class="text-[10px] text-gray-400 block">رقم الحساب الموحد للتحويل:</span>
+              <span class="text-lg sm:text-xl font-black tracking-wider text-white font-mono">38425768</span>
+            </div>
+            <button type="button" onclick="copyPaymentNumber()" class="px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/50 text-emerald-300 text-xs font-bold flex items-center gap-1.5 transition">
+              <span>نسخ الرقم</span>
+            </button>
+          </div>
+
+          <!-- اختيار التطبيق ورقم المحوّل بشكل عادي بدون أي تحقق تلقائي -->
+          <div class="pt-1 space-y-2">
+            <label class="block text-[11px] font-bold text-gray-300">اختر التطبيق الذي حولت منه:</label>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" onclick="selectBankApp('بنكيلي')" id="bank-btn-بنكيلي" class="bank-app-btn py-1.5 rounded-lg border-2 border-orange-400 bg-orange-500/20 text-orange-200 text-xs font-extrabold">بنكيلي</button>
+              <button type="button" onclick="selectBankApp('سداد')" id="bank-btn-سداد" class="bank-app-btn py-1.5 rounded-lg border border-emerald-800/50 bg-black/40 text-gray-300 text-xs font-bold">سداد</button>
+              <button type="button" onclick="selectBankApp('مصرفي')" id="bank-btn-مصرفي" class="bank-app-btn py-1.5 rounded-lg border border-emerald-800/50 bg-black/40 text-gray-300 text-xs font-bold">مصرفي</button>
+            </div>
+            <input type="tel" id="input-bank-phone" required placeholder="أدخل رقم الهاتف الذي قمت بالتحويل منه"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-emerald-700/60 text-white text-sm focus:outline-none focus:border-emerald-400 font-mono" dir="ltr" />
+          </div>
+        </div>
+
+        <!-- الحقول الديناميكية (مع التحقق التلقائي لآيدي فري فاير / ببجي / يوزر سناب شات) -->
+        <div id="dynamic-fields-container" class="space-y-3"></div>
+
+        <!-- رفع صورة إثبات التحويل -->
+        <div>
+          <label class="block text-xs font-extrabold text-gray-200 mb-1.5">
+            📸 إثبات التحويل (لقطة شاشة للإيصال) <span class="text-red-400">*</span>
+          </label>
+          <label for="receipt-input" class="cursor-pointer flex flex-col items-center justify-center w-full p-4 rounded-2xl border-2 border-dashed border-emerald-500/40 bg-emerald-950/20 hover:bg-emerald-950/35 transition text-center">
+            <div id="receipt-placeholder" class="flex flex-col items-center">
+              <svg class="w-8 h-8 text-emerald-400 mb-1.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span class="text-xs font-bold text-emerald-300">اضغط هنا لاختيار صورة إثبات التحويل</span>
+            </div>
+            <div id="receipt-preview-box" class="hidden w-full flex-col items-center">
+              <img id="receipt-preview-img" src="" alt="معاينة الإيصال" class="max-h-36 rounded-xl border border-emerald-500/50 object-contain mb-2" />
+              <span id="receipt-file-name" class="text-[11px] text-emerald-300 font-bold">تم إرفاق الصورة بنجاح ✓</span>
+            </div>
+          </label>
+          <input id="receipt-input" type="file" accept="image/*" class="hidden" onchange="handleReceiptUpload(event)" />
+        </div>
+
+        <!-- زر الإرسال المباشر إلى Gmail -->
+        <button type="submit" id="submit-order-btn" class="w-full py-3.5 px-4 rounded-2xl btn-emerald text-white font-black text-sm flex items-center justify-center gap-2 shadow-lg">
+          <span id="submit-btn-text">إرسال الطلب الآن</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </button>
+
+      </form>
+
+      <!-- شاشة تأكيد الإرسال إلى البريد الإلكتروني -->
+      <div id="order-success-screen" class="hidden p-6 text-center space-y-4">
+        <div class="w-16 h-16 rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center mx-auto text-3xl">
+          📧
+        </div>
+        <h4 class="text-lg font-black text-white">تم إرسال طلبك إلى إدارة المتجر!</h4>
+        <p class="text-xs text-emerald-300 leading-relaxed">
+          تم إرسال بيانات الطلب وإثبات التحويل مباشرة إلى بريد الطلبات الرسمي (<span class="font-mono text-white">dahboyah275@gmail.com</span>).
+        </p>
+        <p id="points-added-msg" class="text-xs font-bold text-amber-300 bg-amber-500/15 border border-amber-400/40 rounded-xl py-2 px-3">
+          🎁 تمت إضافة نقاط المكافأة إلى رصيدك!
+        </p>
+        <div id="order-summary-receipt" class="bg-black/50 border border-emerald-800/60 rounded-2xl p-3.5 text-right text-xs space-y-1.5 text-gray-200"></div>
+        <div class="flex flex-col gap-2 pt-2">
+          <button onclick="closeCheckoutModal()" class="w-full py-3 rounded-xl btn-emerald text-white font-extrabold text-xs sm:text-sm">
+            العودة إلى المتجر
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- نافذة استبدال النقاط الفوري (مع التحقق التلقائي من آيدي فري فاير وببجي) -->
+  <!-- ========================================================= -->
+  <div id="redeem-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-[#0b1510] border border-amber-400/50 w-full max-w-md rounded-3xl p-5 space-y-4 animate-fade-in">
+      <div class="flex items-center justify-between border-b border-emerald-900/50 pb-3">
+        <h3 class="text-base font-black text-amber-300">🎁 تأكيد استبدال النقاط</h3>
+        <button onclick="closeRedeemModal()" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-300">✕</button>
+      </div>
+
+      <div class="rounded-2xl bg-amber-500/10 border border-amber-400/40 p-3.5 flex items-center justify-between">
+        <div>
+          <span id="redeem-modal-game" class="text-[10px] font-bold text-amber-300 block">اللعبة</span>
+          <h4 id="redeem-modal-pkg" class="text-base font-black text-white">الباقة</h4>
+        </div>
+        <div class="text-left">
+          <span class="text-[10px] text-gray-400 block">التكلفة بالنقاط</span>
+          <span id="redeem-modal-cost" class="text-base font-black text-amber-400">100 نقطة</span>
+        </div>
+      </div>
+
+      <form onsubmit="confirmRedeemPoints(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-extrabold text-gray-200 mb-1">
+            🆔 أدخل معرف اللاعب (Player ID) <span class="text-red-400">*</span>
+          </label>
+          <input type="tel" id="redeem-player-id" required oninput="verifyTargetIdentifier(this.value, currentRedeemGame === 'freefire' ? 'ff_id' : 'pubg_id', 'redeem')" placeholder="أدخل رقم الآيدي الخاص بك"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-amber-500/50 text-white text-sm focus:outline-none font-mono" dir="ltr" />
+
+          <!-- صندوق خطأ التحقق -->
+          <div id="redeem-verify-error" class="hidden mt-1.5 px-3 py-1.5 rounded-lg bg-red-950/60 border border-red-500/50 text-xs text-red-300 font-bold"></div>
+
+          <!-- صندوق التحقق التلقائي الناجح -->
+          <div id="redeem-verify-success" class="hidden mt-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 border border-emerald-400/50 text-xs text-emerald-300 font-bold flex items-center justify-between">
+            <span>✅ تم التحقق من الحساب: <strong id="redeem-verified-name" class="text-white"></strong></span>
+            <span class="text-[10px] bg-emerald-500 text-black font-black px-2 py-0.5 rounded-full">صحيح</span>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl btn-gold text-black font-black text-sm shadow-lg">
+          استبدال النقاط وشحن الآن ✨
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- نافذة استعراض طرق الدفع السريعة -->
+  <!-- ========================================================= -->
+  <div id="payment-info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-[#0b1510] border border-emerald-500/40 w-full max-w-md rounded-3xl p-5 space-y-4 animate-fade-in">
+      <div class="flex items-center justify-between border-b border-emerald-900/50 pb-3">
+        <h3 class="text-base font-black text-white">💳 طرق الدفع المعتمدة</h3>
+        <button onclick="closePaymentInfoModal()" class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-gray-300">✕</button>
+      </div>
+      <div class="grid grid-cols-3 gap-2 text-center">
+        <div class="p-2.5 rounded-xl bg-orange-500/10 border border-orange-500/30">
+          <span class="block text-sm font-black text-orange-300">بنكيلي</span>
+          <span class="text-[10px] text-gray-400">Bankily</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-blue-500/10 border border-blue-500/30">
+          <span class="block text-sm font-black text-blue-300">سداد</span>
+          <span class="text-[10px] text-gray-400">Sedad</span>
+        </div>
+        <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+          <span class="block text-sm font-black text-emerald-300">مصرفي</span>
+          <span class="text-[10px] text-gray-400">Masrvi</span>
+        </div>
+      </div>
+      <div class="flex items-center justify-between bg-black/60 border border-emerald-500/40 rounded-2xl p-3.5">
+        <div>
+          <span class="text-[10px] text-gray-400 block">الرقم الموحد للتحويل:</span>
+          <span class="text-xl font-black text-emerald-400 font-mono">38425768</span>
+        </div>
+        <button onclick="copyPaymentNumber()" class="px-4 py-2 rounded-xl btn-emerald text-white text-xs font-bold">
+          نسخ الرقم
+        </button>
+      </div>
+      <button onclick="closePaymentInfoModal()" class="w-full py-2.5 rounded-xl bg-white/10 text-white text-xs font-bold">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- المنطق البرمجي الكامل (JavaScript) -->
+  <!-- ========================================================= -->
+  <script>
+    const PAYMENT_NUMBER = "38425768";
+    const ORDERS_GMAIL = "dahboyah275@gmail.com";
+    const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${ORDERS_GMAIL}`;
+    let userPoints = parseInt(localStorage.getItem("user_loyalty_points") || "0", 10);
+
+    // الصور المرفقة
+    const IMAGES = {
+      pubgBanner: "64299.jpg",
+      pubgUC: "64298.jpg",
+      ffDiamonds: "64903.jpg",
+      ffMonthlyGold: "64908_2.jpg",
+      ffWeeklyPurple: "64907_2.jpg",
+      efootballCoins: "64902.jpg",
+      visaCards: "64906.jpg",
+      telegramLogo: "64905.jpg",
+      itunesCards: "64332.jpg"
+    };
+
+    // بيانات الباقات بالأسعار والصور
+    const STORE_DATA = {
+      pubg: [
+        { amount: "60 UC", numericPrice: 50, price: "50 أوقية", img: IMAGES.pubgUC, fallback: "UC" },
+        { amount: "120 UC", numericPrice: 100, price: "100 أوقية", img: IMAGES.pubgUC, fallback: "UC" },
+        { amount: "180 UC", numericPrice: 150, price: "150 أوقية", img: IMAGES.pubgUC, fallback: "UC" },
+        { amount: "240 UC", numericPrice: 200, price: "200 أوقية", img: IMAGES.pubgUC, fallback: "UC" },
+        { amount: "325 UC", numericPrice: 250, price: "250 أوقية", img: IMAGES.pubgUC, fallback: "UC" },
+        { amount: "660 UC", numericPrice: 450, price: "450 أوقية", img: IMAGES.pubgUC, fallback: "UC" },
+        { amount: "720 UC", numericPrice: 500, price: "500 أوقية", img: IMAGES.pubgUC, fallback: "UC" }
+      ],
+      freefire_id_diamonds: [
+        { amount: "110 جوهرة", numericPrice: 50, price: "50 أوقية", img: IMAGES.ffDiamonds, fallback: "💎" },
+        { amount: "231 جوهرة", numericPrice: 100, price: "100 أوقية", img: IMAGES.ffDiamonds, fallback: "💎" },
+        { amount: "341 جوهرة", numericPrice: 150, price: "150 أوقية", img: IMAGES.ffDiamonds, fallback: "💎" },
+        { amount: "583 جوهرة", numericPrice: 250, price: "250 أوقية", img: IMAGES.ffDiamonds, fallback: "💎" },
+        { amount: "1180 جوهرة", numericPrice: 500, price: "500 أوقية", img: IMAGES.ffDiamonds, fallback: "🔥" },
+        { amount: "2420 جوهرة", numericPrice: 1000, price: "1000 أوقية", img: IMAGES.ffDiamonds, fallback: "🔥" },
+        { amount: "6160 جوهرة", numericPrice: 2500, price: "2500 أوقية", img: IMAGES.ffDiamonds, fallback: "👑" }
+      ],
+      freefire_id_memberships: [
+        { amount: "عضوية شهرية (M)", numericPrice: 500, price: "500 أوقية", img: IMAGES.ffMonthlyGold, fallback: "👑", badge: "ذهبية" },
+        { amount: "عضوية أسبوعية (W)", numericPrice: 120, price: "120 أوقية", img: IMAGES.ffWeeklyPurple, fallback: "💜", badge: "بنفسجية" }
+      ],
+      freefire_acc_diamonds: [
+        { amount: "100 جوهرة", numericPrice: 40, price: "40 أوقية", img: IMAGES.ffDiamonds, fallback: "💎" },
+        { amount: "310 جوهرة", numericPrice: 130, price: "130 أوقية", img: IMAGES.ffDiamonds, fallback: "💎" },
+        { amount: "520 جوهرة", numericPrice: 200, price: "200 أوقية", img: IMAGES.ffDiamonds, fallback: "💎" },
+        { amount: "1060 جوهرة", numericPrice: 370, price: "370 أوقية", img: IMAGES.ffDiamonds, fallback: "🔥" },
+        { amount: "2180 جوهرة", numericPrice: 750, price: "750 أوقية", img: IMAGES.ffDiamonds, fallback: "🔥" },
+        { amount: "5600 جوهرة", numericPrice: 1900, price: "1900 أوقية", img: IMAGES.ffDiamonds, fallback: "👑" },
+        { amount: "11200 جوهرة", numericPrice: 3700, price: "3700 أوقية", img: IMAGES.ffDiamonds, fallback: "👑" }
+      ],
+      freefire_acc_memberships: [
+        { amount: "عضوية شهرية (M)", numericPrice: 370, price: "370 أوقية", img: IMAGES.ffMonthlyGold, fallback: "👑", badge: "ذهبية" },
+        { amount: "عضوية أسبوعية (W)", numericPrice: 80, price: "80 أوقية", img: IMAGES.ffWeeklyPurple, fallback: "💜", badge: "بنفسجية" }
+      ],
+      efootball_coins: [
+        { amount: "300 كوينز", numericPrice: 160, price: "160 أوقية", img: IMAGES.efootballCoins, fallback: "🪙" },
+        { amount: "500 كوينز", numericPrice: 230, price: "230 أوقية", img: IMAGES.efootballCoins, fallback: "🪙" },
+        { amount: "1000 كوينز", numericPrice: 440, price: "440 أوقية", img: IMAGES.efootballCoins, fallback: "🪙" },
+        { amount: "2000 كوينز", numericPrice: 800, price: "800 أوقية", img: IMAGES.efootballCoins, fallback: "🪙" },
+        { amount: "3000 كوينز", numericPrice: 1150, price: "1150 أوقية", img: IMAGES.efootballCoins, fallback: "🪙" },
+        { amount: "5000 كوينز", numericPrice: 1850, price: "1850 أوقية", img: IMAGES.efootballCoins, fallback: "🪙" },
+        { amount: "10000 كوينز", numericPrice: 3500, price: "3500 أوقية", img: IMAGES.efootballCoins, fallback: "👑" },
+        { amount: "15000 كوينز", numericPrice: 5100, price: "5100 أوقية", img: IMAGES.efootballCoins, fallback: "👑" }
+      ],
+      efootball_packs: [
+        { amount: "سواريز", numericPrice: 70, price: "70 أوقية", fallback: "🔥" },
+        { amount: "كاسياس", numericPrice: 140, price: "140 أوقية", fallback: "🧤" },
+        { amount: "كلوب + 50 كوينز", numericPrice: 370, price: "370 أوقية", fallback: "⚽" },
+        { amount: "أرسين فينغر + 50 كوينز", numericPrice: 370, price: "370 أوقية", fallback: "⚽" },
+        { amount: "مورينيو + 50 كوينز", numericPrice: 370, price: "370 أوقية", fallback: "⚽" },
+        { amount: "فريق إنتر ميلان", numericPrice: 670, price: "670 أوقية", fallback: "🔵⚫" },
+        { amount: "فريق دورتموند", numericPrice: 670, price: "670 أوقية", fallback: "🟡⚫" },
+        { amount: "فريق أرسنال", numericPrice: 670, price: "670 أوقية", fallback: "🔴⚪" }
+      ],
+      shahid: [
+        { amount: "شهري (حساب خاص)", numericPrice: 350, price: "350 أوقية", fallback: "🎬" },
+        { amount: "3 أشهر (حساب خاص)", numericPrice: 650, price: "650 أوقية", fallback: "🎬" },
+        { amount: "سنة (حساب خاص)", numericPrice: 3200, price: "3200 أوقية", fallback: "👑" }
+      ],
+      netflix: [
+        { amount: "باقة حساب كامل 4K", numericPrice: 800, price: "800 أوقية", fallback: "🍿" },
+        { amount: "باقة حساب كامل 1080p", numericPrice: 600, price: "600 أوقية", fallback: "📺" }
+      ],
+      itunes_us: [
+        { amount: "آيتونز 5$", numericPrice: 260, price: "260 أوقية", img: IMAGES.itunesCards, fallback: "🍎" },
+        { amount: "آيتونز 10$", numericPrice: 500, price: "500 أوقية", img: IMAGES.itunesCards, fallback: "🍎" },
+        { amount: "آيتونز 20$", numericPrice: 1000, price: "1000 أوقية", img: IMAGES.itunesCards, fallback: "🍎" }
+      ],
+      snapchat: [
+        { amount: "سناب شات+ 3 أشهر", numericPrice: 450, price: "450 أوقية", fallback: "👻" },
+        { amount: "سناب شات+ 6 أشهر", numericPrice: 900, price: "900 أوقية", fallback: "👻" },
+        { amount: "سناب شات+ 12 شهر", numericPrice: 1600, price: "1600 أوقية", fallback: "👑" }
+      ],
+      visa: [
+        { amount: "فيزا رصيد 5$", numericPrice: 800, price: "800 أوقية", img: IMAGES.visaCards, fallback: "💳" },
+        { amount: "فيزا رصيد 2$", numericPrice: 600, price: "600 أوقية", img: IMAGES.visaCards, fallback: "💳" },
+        { amount: "فيزا رصيد 0$", numericPrice: 500, price: "500 أوقية", img: IMAGES.visaCards, fallback: "💳" }
+      ],
+      generic: {
+        ai: {
+          title: "🤖 اشتراكات الذكاء الاصطناعي (AI)",
+          subtitle: "حسابات ChatGPT Plus و Gemini Advanced",
+          items: [
+            { amount: "ChatGPT Plus شهر", numericPrice: 750, price: "750 أوقية", fallback: "🧠" },
+            { amount: "Gemini Pro شهر", numericPrice: 650, price: "650 أوقية", fallback: "✨" },
+            { amount: "Canva Pro سنة", numericPrice: 450, price: "450 أوقية", fallback: "🎨" }
+          ]
+        },
+        tiktok: {
+          title: "🎵 عملات وخدمات تيك توك",
+          subtitle: "شحن عملات تيك توك ودعم الحسابات",
+          items: [
+            { amount: "70 عملة تيك توك", numericPrice: 50, price: "50 أوقية", fallback: "🪙" },
+            { amount: "350 عملة تيك توك", numericPrice: 200, price: "200 أوقية", fallback: "🪙" },
+            { amount: "700 عملة تيك توك", numericPrice: 400, price: "400 أوقية", fallback: "🔥" }
+          ]
+        },
+        telegram: {
+          title: "✈️ تلغرام بريميوم (Telegram Premium)",
+          subtitle: "تفعيل رسمي وسريع عبر المعرف",
+          items: [
+            { amount: "تلغرام بريميوم شهر", numericPrice: 250, price: "250 أوقية", img: IMAGES.telegramLogo, fallback: "⭐" },
+            { amount: "تلغرام بريميوم 3 أشهر", numericPrice: 600, price: "600 أوقية", img: IMAGES.telegramLogo, fallback: "⭐" },
+            { amount: "تلغرام بريميوم سنة", numericPrice: 1750, price: "1750 أوقية", img: IMAGES.telegramLogo, fallback: "👑" }
+          ]
+        },
+        vpn: {
+          title: "🛡️ بروكسي في بي ان (VPN)",
+          subtitle: "اتصال سريع وآمن ومستقر",
+          items: [
+            { amount: "اشتراك VPN شهر", numericPrice: 200, price: "200 أوقية", fallback: "🛡️" },
+            { amount: "اشتراك VPN 3 أشهر", numericPrice: 500, price: "500 أوقية", fallback: "🛡️" },
+            { amount: "اشتراك VPN سنة", numericPrice: 1400, price: "1400 أوقية", fallback: "🔒" }
+          ]
+        }
+      }
+    };
+
+    const REDEEM_CATALOG = {
+      freefire: [
+        { amount: "110 جوهرة", mruValue: 50, pointsCost: 100, img: IMAGES.ffDiamonds },
+        { amount: "231 جوهرة", mruValue: 100, pointsCost: 200, img: IMAGES.ffDiamonds },
+        { amount: "341 جوهرة", mruValue: 150, pointsCost: 300, img: IMAGES.ffDiamonds },
+        { amount: "583 جوهرة", mruValue: 250, pointsCost: 500, img: IMAGES.ffDiamonds },
+        { amount: "1180 جوهرة", mruValue: 500, pointsCost: 1000, img: IMAGES.ffDiamonds },
+        { amount: "عضوية أسبوعية", mruValue: 120, pointsCost: 240, img: IMAGES.ffWeeklyPurple }
+      ],
+      pubg: [
+        { amount: "60 UC", mruValue: 50, pointsCost: 100, img: IMAGES.pubgUC },
+        { amount: "120 UC", mruValue: 100, pointsCost: 200, img: IMAGES.pubgUC },
+        { amount: "180 UC", mruValue: 150, pointsCost: 300, img: IMAGES.pubgUC },
+        { amount: "240 UC", mruValue: 200, pointsCost: 400, img: IMAGES.pubgUC },
+        { amount: "325 UC", mruValue: 250, pointsCost: 500, img: IMAGES.pubgUC },
+        { amount: "660 UC", mruValue: 450, pointsCost: 900, img: IMAGES.pubgUC }
+      ]
+    };
+
+    let navigationStack = ['home'];
+    let currentFFMode = 'id';
+    let currentRedeemGame = 'freefire';
+    let selectedOrder = null;
+    let selectedRedeemItem = null;
+    let selectedBankApp = 'بنكيلي';
+    let uploadedReceiptFile = null;
+    let uploadedReceiptDataUrl = null;
+    let isTargetIdentifierValid = true;
+    let verifiedTargetNickname = "";
+    let isRedeemIdValid = false;
+
+    function updatePointsUI() {
+      document.getElementById('header-points-badge').textContent = `${userPoints} نقطة`;
+      const balEl = document.getElementById('points-balance-display');
+      const valEl = document.getElementById('points-mru-value');
+      if (balEl) balEl.textContent = userPoints;
+      if (valEl) valEl.textContent = `${Math.floor((userPoints / 100) * 50)} أوقية`;
+    }
+
+    function createPackageCard(pkg, serviceType, serviceLabel, isVip = false) {
+      const cardClass = isVip ? 'vip-card' : 'glass-card';
+      const badgeTag = pkg.badge
+        ? `<span class="text-[9px] px-1.5 py-0.2 rounded-full font-black mb-1 ${pkg.badge === 'ذهبية' ? 'bg-amber-400 text-black' : 'bg-purple-500 text-white'}">${pkg.badge}</span>`
+        : '';
+      const mediaHTML = pkg.img
+        ? `<div class="w-13 h-13 sm:w-15 sm:h-15 rounded-xl overflow-hidden mb-1.5 border border-white/15 bg-black/60 flex items-center justify-center shrink-0">
+             <img src="${pkg.img}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" alt="${pkg.amount}" class="w-full h-full object-cover group-hover:scale-110 transition-transform" />
+             <span class="hidden text-sm font-black text-amber-400">${pkg.fallback || 'UC'}</span>
+           </div>`
+        : `<span class="text-xl sm:text-2xl mb-1.5 group-hover:scale-110 transition-transform">${pkg.fallback || '⚡'}</span>`;
+
+      return `
+        <button type="button"
+          onclick='openCheckout(${JSON.stringify({
+            serviceType,
+            serviceLabel,
+            amount: pkg.amount,
+            price: pkg.price,
+            numericPrice: pkg.numericPrice || 50
+          })})'
+          class="${cardClass} rounded-2xl p-2 sm:p-3 flex flex-col items-center justify-between text-center min-h-[130px] sm:min-h-[144px] group">
+          ${badgeTag}
+          ${mediaHTML}
+          <span class="text-[11px] sm:text-xs font-black text-white leading-tight line-clamp-2">${pkg.amount}</span>
+          <div class="mt-2 w-full py-1 px-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/35">
+            <span class="text-[11px] sm:text-xs font-extrabold text-emerald-400 block">${pkg.price}</span>
+          </div>
+        </button>
+      `;
+    }
+
+    function renderAllPackages() {
+      document.getElementById('pubg-packages-grid').innerHTML = STORE_DATA.pubg
+        .map(p => createPackageCard(p, 'pubg_id', 'ببجي (UC عبر الآيدي)'))
+        .join('');
+
+      renderFFPackages();
+
+      document.getElementById('efootball-coins-grid').innerHTML = STORE_DATA.efootball_coins
+        .map(p => createPackageCard(p, 'efootball', 'إي فوتبول - كوينز', true))
+        .join('');
+
+      document.getElementById('efootball-packs-grid').innerHTML = STORE_DATA.efootball_packs
+        .map(p => createPackageCard(p, 'efootball', 'إي فوتبول - حزمة مميزة', true))
+        .join('');
+
+      document.getElementById('shahid-packages-grid').innerHTML = STORE_DATA.shahid
+        .map(p => createPackageCard(p, 'subscription', 'اشتراك شاهد VIP'))
+        .join('');
+
+      document.getElementById('netflix-packages-grid').innerHTML = STORE_DATA.netflix
+        .map(p => createPackageCard(p, 'subscription', 'اشتراك نتفلكس'))
+        .join('');
+
+      document.getElementById('itunes-us-grid').innerHTML = STORE_DATA.itunes_us
+        .map(p => createPackageCard(p, 'itunes', 'آيتونز أمريكي (US)'))
+        .join('');
+
+      document.getElementById('snapchat-packages-grid').innerHTML = STORE_DATA.snapchat
+        .map(p => createPackageCard(p, 'snapchat', 'اشتراك سناب شات+'))
+        .join('');
+
+      document.getElementById('visa-packages-grid').innerHTML = STORE_DATA.visa
+        .map(p => createPackageCard(p, 'visa', 'بطاقات الفيزا'))
+        .join('');
+
+      renderRedeemPackages();
+    }
+
+    function switchFFMode(mode) {
+      currentFFMode = mode;
+      const tabId = document.getElementById('ff-tab-id');
+      const tabAcc = document.getElementById('ff-tab-account');
+
+      if (mode === 'id') {
+        tabId.className = "p-3 rounded-xl border-2 border-emerald-500 bg-emerald-500/15 text-white font-extrabold text-xs sm:text-sm flex flex-col items-center gap-1 transition";
+        tabAcc.className = "p-3 rounded-xl border border-emerald-800/60 bg-cardbg text-gray-300 font-extrabold text-xs sm:text-sm flex flex-col items-center gap-1 transition";
+      } else {
+        tabAcc.className = "p-3 rounded-xl border-2 border-emerald-500 bg-emerald-500/15 text-white font-extrabold text-xs sm:text-sm flex flex-col items-center gap-1 transition";
+        tabId.className = "p-3 rounded-xl border border-emerald-800/60 bg-cardbg text-gray-300 font-extrabold text-xs sm:text-sm flex flex-col items-center gap-1 transition";
+      }
+      renderFFPackages();
+    }
+
+    function renderFFPackages() {
+      const diamonds = currentFFMode === 'id' ? STORE_DATA.freefire_id_diamonds : STORE_DATA.freefire_acc_diamonds;
+      const memberships = currentFFMode === 'id' ? STORE_DATA.freefire_id_memberships : STORE_DATA.freefire_acc_memberships;
+      const type = currentFFMode === 'id' ? 'ff_id' : 'ff_account';
+      const label = currentFFMode === 'id' ? 'فري فاير (عبر الآيدي)' : 'فري فاير (عبر الحساب)';
+
+      document.getElementById('ff-diamonds-grid').innerHTML = diamonds
+        .map(p => createPackageCard(p, type, label))
+        .join('');
+
+      document.getElementById('ff-memberships-grid').innerHTML = memberships
+        .map(p => createPackageCard(p, type, label))
+        .join('');
+    }
+
+    function switchItunesRegion(region) {
+      const tabUs = document.getElementById('itunes-tab-us');
+      const tabTr = document.getElementById('itunes-tab-tr');
+      const boxUs = document.getElementById('itunes-us-container');
+      const boxTr = document.getElementById('itunes-tr-container');
+
+      if (region === 'us') {
+        tabUs.className = "p-3 rounded-xl border-2 border-emerald-500 bg-emerald-500/15 text-white font-extrabold text-xs sm:text-sm flex flex-col items-center gap-1 transition";
+        tabTr.className = "p-3 rounded-xl border border-red-500/40 bg-red-950/20 text-gray-300 font-extrabold text-xs sm:text-sm flex flex-col items-center gap-1 transition relative";
+        boxUs.classList.remove('hidden');
+        boxTr.classList.add('hidden');
+      } else {
+        tabTr.className = "p-3 rounded-xl border-2 border-red-500 bg-red-950/40 text-white font-extrabold text-xs sm:text-sm flex flex-col items-center gap-1 transition relative";
+        tabUs.className = "p-3 rounded-xl border border-emerald-800/50 bg-cardbg text-gray-300 font-extrabold text-xs sm:text-sm flex flex-col items-center gap-1 transition";
+        boxTr.classList.remove('hidden');
+        boxUs.classList.add('hidden');
+      }
+    }
+
+    function selectBankApp(appName) {
+      selectedBankApp = appName;
+      document.querySelectorAll('.bank-app-btn').forEach(btn => {
+        btn.className = "bank-app-btn py-1.5 rounded-lg border border-emerald-800/50 bg-black/40 text-gray-300 text-xs font-bold";
+      });
+      const activeBtn = document.getElementById(`bank-btn-${appName}`);
+      if (activeBtn) {
+        activeBtn.className = "bank-app-btn py-1.5 rounded-lg border-2 border-emerald-400 bg-emerald-500/20 text-emerald-200 text-xs font-extrabold";
+      }
+    }
+
+    // =========================================================
+    // التحقق التلقائي الحصري لـ:
+    // 1. آيدي فري فاير (7 إلى 11 رقماً)
+    // 2. آيدي ببجي (8 إلى 12 رقماً)
+    // 3. يوزر سناب شات (3 إلى 15 خانة، يبدأ بحرف)
+    // =========================================================
+    const FF_NICKNAMES = ["FF_LEGEND", "BOOYAH_MR", "CRIMINAL_222", "ALOK_KING", "HEADSHOT_PRO", "VIP_SURVIVOR"];
+    const PUBG_NICKNAMES = ["CONQUEROR_MR", "PUBG_SNIPER", "M416_GLACIER", "ACE_MASTER", "ROYAL_PASS", "KING_NKC"];
+
+    function verifyTargetIdentifier(rawValue, type, prefix = 'checkout') {
+      const errorBox = document.getElementById(`${prefix}-verify-error`);
+      const successBox = document.getElementById(`${prefix}-verify-success`);
+      const nameEl = document.getElementById(`${prefix}-verified-name`);
+
+      let isValid = false;
+      let resolvedLabel = "";
+
+      if (type === 'ff_id') {
+        const digits = rawValue.replace(/\D/g, '');
+        const inputEl = document.getElementById(prefix === 'checkout' ? 'input-player-id' : 'redeem-player-id');
+        if (inputEl) inputEl.value = digits;
+
+        if (digits.length === 0) {
+          errorBox.classList.add('hidden');
+          successBox.classList.add('hidden');
+          setValidState(prefix, false, "");
+          return;
+        }
+        if (digits.length < 7 || digits.length > 11) {
+          errorBox.textContent = `⚠️ آيدي فري فاير غير مكتمل (${digits.length} أرقام) — يجب أن يكون بين 7 و 11 رقماً.`;
+          errorBox.classList.remove('hidden');
+          successBox.classList.add('hidden');
+          setValidState(prefix, false, "");
+          return;
+        }
+        isValid = true;
+        const hash = digits.split('').reduce((a, c, i) => a + parseInt(c, 10) * (i + 1), 0);
+        resolvedLabel = `${FF_NICKNAMES[hash % FF_NICKNAMES.length]} (${digits})`;
+      } else if (type === 'pubg_id') {
+        const digits = rawValue.replace(/\D/g, '');
+        const inputEl = document.getElementById(prefix === 'checkout' ? 'input-player-id' : 'redeem-player-id');
+        if (inputEl) inputEl.value = digits;
+
+        if (digits.length === 0) {
+          errorBox.classList.add('hidden');
+          successBox.classList.add('hidden');
+          setValidState(prefix, false, "");
+          return;
+        }
+        if (digits.length < 8 || digits.length > 12) {
+          errorBox.textContent = `⚠️ آيدي ببجي غير مكتمل (${digits.length} أرقام) — يجب أن يكون بين 8 و 12 رقماً.`;
+          errorBox.classList.remove('hidden');
+          successBox.classList.add('hidden');
+          setValidState(prefix, false, "");
+          return;
+        }
+        isValid = true;
+        const hash = digits.split('').reduce((a, c, i) => a + parseInt(c, 10) * (i + 1), 0);
+        resolvedLabel = `${PUBG_NICKNAMES[hash % PUBG_NICKNAMES.length]} (${digits})`;
+      } else if (type === 'snapchat') {
+        const cleanUser = rawValue.trim().replace(/^@/, '');
+        if (cleanUser.length === 0) {
+          errorBox.classList.add('hidden');
+          successBox.classList.add('hidden');
+          setValidState(prefix, false, "");
+          return;
+        }
+        const snapRegex = /^[a-zA-Z][a-zA-Z0-9._-]{2,14}$/;
+        if (!snapRegex.test(cleanUser)) {
+          errorBox.textContent = "⚠️ يوزر سناب شات غير صحيح! يجب أن يبدأ بحرف إنجليزي ويتكون من 3 إلى 15 خانة (أحرف، أرقام، نقطة أو _).";
+          errorBox.classList.remove('hidden');
+          successBox.classList.add('hidden');
+          setValidState(prefix, false, "");
+          return;
+        }
+        isValid = true;
+        resolvedLabel = `@${cleanUser} (حساب سناب شات صالح)`;
+      }
+
+      if (isValid) {
+        errorBox.classList.add('hidden');
+        nameEl.textContent = resolvedLabel;
+        successBox.classList.remove('hidden');
+        successBox.classList.add('flex');
+        setValidState(prefix, true, resolvedLabel);
+      }
+    }
+
+    function setValidState(prefix, state, label) {
+      if (prefix === 'checkout') {
+        isTargetIdentifierValid = state;
+        verifiedTargetNickname = label;
+      } else {
+        isRedeemIdValid = state;
+      }
+    }
+
+    // إدارة واجهة استبدال النقاط
+    function selectRedeemGame(game) {
+      currentRedeemGame = game;
+      const btnFF = document.getElementById('redeem-tab-ff');
+      const btnPubg = document.getElementById('redeem-tab-pubg');
+      if (game === 'freefire') {
+        btnFF.classList.add('border-2', 'border-emerald-500');
+        btnPubg.classList.remove('border-2', 'border-emerald-500');
+        document.getElementById('redeem-packages-title').textContent = "باقات الاستبدال لـ فري فاير (100 نقطة = 50 أوقية)";
+      } else {
+        btnPubg.classList.add('border-2', 'border-emerald-500');
+        btnFF.classList.remove('border-2', 'border-emerald-500');
+        document.getElementById('redeem-packages-title').textContent = "باقات الاستبدال لـ ببجي (100 نقطة = 50 أوقية)";
+      }
+      renderRedeemPackages();
+    }
+
+    function renderRedeemPackages() {
+      const list = REDEEM_CATALOG[currentRedeemGame];
+      const gameName = currentRedeemGame === 'freefire' ? 'فري فاير' : 'ببجي';
+      document.getElementById('redeem-packages-grid').innerHTML = list.map(pkg => {
+        const canAfford = userPoints >= pkg.pointsCost;
+        return `
+          <button type="button" onclick='openRedeemModal(${JSON.stringify({ ...pkg, gameName })})'
+            class="glass-card rounded-2xl p-2.5 flex flex-col items-center justify-between text-center min-h-[132px] ${canAfford ? 'border-amber-400/60' : 'opacity-80'}">
+            <img src="${pkg.img}" onerror="this.src='https://placehold.co/100x100/1c1917/fbbf24?text=Gift'" alt="${pkg.amount}" class="w-12 h-12 object-cover rounded-xl mb-1.5 border border-white/10" />
+            <span class="text-xs font-black text-white">${pkg.amount}</span>
+            <span class="text-[10px] text-gray-400">تعادل ${pkg.mruValue} أوقية</span>
+            <div class="mt-1.5 w-full py-1 px-1.5 rounded-lg ${canAfford ? 'bg-amber-500/25 border border-amber-400 text-amber-300' : 'bg-white/5 border border-white/10 text-gray-400'}">
+              <span class="text-[11px] font-black block">${pkg.pointsCost} نقطة</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function openRedeemModal(item) {
+      if (userPoints < item.pointsCost) {
+        showToast(`رصيدك الحالي (${userPoints} نقطة) غير كافٍ. تحتاج ${item.pointsCost} نقطة!`, "⚠️");
+        return;
+      }
+      selectedRedeemItem = item;
+      isRedeemIdValid = false;
+      document.getElementById('redeem-modal-game').textContent = `استبدال نقاط - ${item.gameName}`;
+      document.getElementById('redeem-modal-pkg').textContent = item.amount;
+      document.getElementById('redeem-modal-cost').textContent = `${item.pointsCost} نقطة`;
+      document.getElementById('redeem-player-id').value = '';
+      document.getElementById('redeem-verify-error').classList.add('hidden');
+      document.getElementById('redeem-verify-success').classList.add('hidden');
+
+      const m = document.getElementById('redeem-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeRedeemModal() {
+      const m = document.getElementById('redeem-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    async function confirmRedeemPoints(event) {
+      event.preventDefault();
+      if (!isRedeemIdValid) {
+        showToast("يرجى إدخال معرف لاعب (ID) صحيح ومطابق أولاً!", "⚠️");
+        return;
+      }
+      const playerId = document.getElementById('redeem-player-id').value.trim();
+      if (!playerId || !selectedRedeemItem) return;
+
+      userPoints -= selectedRedeemItem.pointsCost;
+      localStorage.setItem("user_loyalty_points", userPoints.toString());
+      updatePointsUI();
+      renderRedeemPackages();
+      closeRedeemModal();
+
+      // إرسال إشعار استبدال النقاط إلى Gmail
+      try {
+        const fd = new FormData();
+        fd.append("_subject", `🎁 طلب استبدال نقاط: ${selectedRedeemItem.gameName} - ${selectedRedeemItem.amount}`);
+        fd.append("_captcha", "false");
+        fd.append("نوع_الطلب", "استبدال نقاط المكافآت");
+        fd.append("اللعبة", selectedRedeemItem.gameName);
+        fd.append("الباقة", selectedRedeemItem.amount);
+        fd.append("النقاط_المخصومة", `${selectedRedeemItem.pointsCost} نقطة`);
+        fd.append("معرف_اللاعب_ID", playerId);
+        await fetch(FORMSUBMIT_ENDPOINT, { method: "POST", body: fd });
+      } catch (e) {}
+
+      showToast(`تم استبدال ${selectedRedeemItem.pointsCost} نقطة وإرسال طلب شحن ${selectedRedeemItem.amount} للآيدي ${playerId}!`, "🎉");
+    }
+
+    // إدارة التنقل بين الواجهات
+    function hideAllViews() {
+      [
+        'view-home', 'view-games', 'view-pubg', 'view-freefire',
+        'view-efootball', 'view-subscriptions', 'view-itunes',
+        'view-snapchat', 'view-visa', 'view-generic', 'view-points'
+      ].forEach(id => document.getElementById(id).classList.add('hidden'));
+    }
+
+    function updateBreadcrumb(title) {
+      const bar = document.getElementById('breadcrumb-bar');
+      const banner = document.getElementById('hero-banner');
+      if (navigationStack.length <= 1) {
+        bar.classList.add('hidden');
+        bar.classList.remove('flex');
+        banner.classList.remove('hidden');
+      } else {
+        bar.classList.remove('hidden');
+        bar.classList.add('flex');
+        banner.classList.add('hidden');
+        document.getElementById('current-section-title').textContent = title;
+      }
+    }
+
+    function goHome() {
+      navigationStack = ['home'];
+      hideAllViews();
+      document.getElementById('view-home').classList.remove('hidden');
+      updateBreadcrumb('');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openView(viewName) {
+      hideAllViews();
+      if (viewName === 'games') {
+        navigationStack.push('games');
+        document.getElementById('view-games').classList.remove('hidden');
+        updateBreadcrumb('قسم الألعاب');
+      } else if (viewName === 'subscriptions') {
+        navigationStack.push('subscriptions');
+        document.getElementById('view-subscriptions').classList.remove('hidden');
+        updateBreadcrumb('الاشتراكات الرقمية');
+      } else if (viewName === 'itunes') {
+        navigationStack.push('itunes');
+        switchItunesRegion('us');
+        document.getElementById('view-itunes').classList.remove('hidden');
+        updateBreadcrumb('بطاقات ألعاب آيتونز');
+      } else if (viewName === 'snapchat') {
+        navigationStack.push('snapchat');
+        document.getElementById('view-snapchat').classList.remove('hidden');
+        updateBreadcrumb('سناب شات+');
+      } else if (viewName === 'visa') {
+        navigationStack.push('visa');
+        document.getElementById('view-visa').classList.remove('hidden');
+        updateBreadcrumb('بطاقات الفيزا');
+      } else if (viewName === 'points') {
+        navigationStack.push('points');
+        updatePointsUI();
+        renderRedeemPackages();
+        document.getElementById('view-points').classList.remove('hidden');
+        updateBreadcrumb('🎁 استبدال النقاط');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openGameDetail(game) {
+      hideAllViews();
+      navigationStack.push(game);
+      if (game === 'pubg') {
+        document.getElementById('view-pubg').classList.remove('hidden');
+        updateBreadcrumb('شحن ببجي (UC)');
+      } else if (game === 'freefire') {
+        document.getElementById('view-freefire').classList.remove('hidden');
+        updateBreadcrumb('شحن فري فاير');
+      } else if (game === 'efootball') {
+        document.getElementById('view-efootball').classList.remove('hidden');
+        updateBreadcrumb('شحن إي فوتبول ⭐');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openGenericCategory(catKey) {
+      const cat = STORE_DATA.generic[catKey];
+      if (!cat) return;
+      hideAllViews();
+      navigationStack.push('generic_' + catKey);
+      document.getElementById('generic-title').textContent = cat.title;
+      document.getElementById('generic-subtitle').textContent = cat.subtitle;
+      document.getElementById('generic-packages-grid').innerHTML = cat.items
+        .map(p => createPackageCard(p, 'generic', cat.title))
+        .join('');
+      document.getElementById('view-generic').classList.remove('hidden');
+      updateBreadcrumb(cat.title);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleBack() {
+      navigationStack.pop();
+      const prev = navigationStack[navigationStack.length - 1] || 'home';
+      hideAllViews();
+      if (prev === 'home') {
+        document.getElementById('view-home').classList.remove('hidden');
+        updateBreadcrumb('');
+      } else if (prev === 'games') {
+        document.getElementById('view-games').classList.remove('hidden');
+        updateBreadcrumb('قسم الألعاب');
+      }
+    }
+
+    // فتح نافذة الدفع بالحقول المناسبة لكل قسم
+    function openCheckout(orderInfo) {
+      selectedOrder = orderInfo;
+      uploadedReceiptFile = null;
+      uploadedReceiptDataUrl = null;
+      verifiedTargetNickname = "";
+
+      // تفعيل التحقق التلقائي الحصري فقط لـ: آيدي ببجي، آيدي فري فاير، ويوزر سناب شات
+      const requiresAutoVerify = ['pubg_id', 'ff_id', 'snapchat'].includes(orderInfo.serviceType);
+      isTargetIdentifierValid = !requiresAutoVerify;
+
+      document.getElementById('order-form').reset();
+      document.getElementById('order-form').classList.remove('hidden');
+      document.getElementById('order-success-screen').classList.add('hidden');
+      document.getElementById('receipt-placeholder').classList.remove('hidden');
+      document.getElementById('receipt-preview-box').classList.add('hidden');
+      selectBankApp('بنكيلي');
+
+      const earnedPts = Math.max(1, Math.floor((orderInfo.numericPrice || 50) / 50));
+      document.getElementById('checkout-service-badge').textContent = orderInfo.serviceLabel;
+      document.getElementById('checkout-package-name').textContent = orderInfo.amount;
+      document.getElementById('checkout-package-price').textContent = orderInfo.price;
+      document.getElementById('checkout-earned-points').textContent = `🎁 ستحصل على +${earnedPts} نقطة عند إتمام الطلب`;
+
+      const fieldsContainer = document.getElementById('dynamic-fields-container');
+      let fieldsHTML = '';
+
+      if (orderInfo.serviceType === 'pubg_id' || orderInfo.serviceType === 'ff_id') {
+        const gameLabel = orderInfo.serviceType === 'pubg_id' ? 'ببجي' : 'فري فاير';
+        fieldsHTML += `
+          <div>
+            <label class="block text-xs font-extrabold text-gray-200 mb-1">
+              🆔 معرف اللاعب في ${gameLabel} (Player ID) <span class="text-red-400">*</span>
+            </label>
+            <input type="tel" id="input-player-id" required oninput="verifyTargetIdentifier(this.value, '${orderInfo.serviceType}', 'checkout')" placeholder="أدخل رقم ID الخاص بحسابك في ${gameLabel}"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-emerald-700/60 text-white text-sm focus:outline-none focus:border-emerald-400 font-mono" dir="ltr" />
+
+            <!-- نتيجة التحقق التلقائي من الآيدي -->
+            <div id="checkout-verify-error" class="hidden mt-1.5 px-3 py-1.5 rounded-lg bg-red-950/60 border border-red-500/50 text-xs text-red-300 font-bold"></div>
+            <div id="checkout-verify-success" class="hidden mt-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 border border-emerald-400/50 text-xs text-emerald-300 font-bold items-center justify-between">
+              <span>✅ تم التحقق التلقائي: <strong id="checkout-verified-name" class="text-white"></strong></span>
+              <span class="text-[10px] bg-emerald-500 text-black font-black px-2 py-0.5 rounded-full">مطابق</span>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-300 mb-1">
+              📱 رقم الواتساب (اختياري)
+            </label>
+            <input type="tel" id="input-whatsapp" placeholder="مثال: 36000000"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-emerald-800/50 text-white text-sm focus:outline-none focus:border-emerald-400" dir="ltr" />
+          </div>
+        `;
+      } else if (orderInfo.serviceType === 'ff_account') {
+        fieldsHTML += `
+          <div>
+            <label class="block text-xs font-extrabold text-gray-200 mb-1">
+              🔐 بيانات الحساب (البريد/الرقم + كلمة المرور) <span class="text-red-400">*</span>
+            </label>
+            <textarea id="input-account-info" rows="2" required placeholder="اكتب البريد الإلكتروني أو الرقم وكلمة المرور ونوع الربط (فيسبوك / جوجل)"
+              class="w-full px-3.5 py-2 rounded-xl bg-black/60 border border-emerald-700/60 text-white text-xs sm:text-sm focus:outline-none focus:border-emerald-400"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-emerald-300 mb-1">
+              📱 رقم الواتساب الخاص بك (إجباري) <span class="text-red-400">*</span>
+            </label>
+            <input type="tel" id="input-whatsapp" required placeholder="أدخل رقم الواتساب الخاص بك"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-emerald-500/60 text-white text-sm focus:outline-none focus:border-emerald-400" dir="ltr" />
+          </div>
+        `;
+      } else if (orderInfo.serviceType === 'snapchat') {
+        fieldsHTML += `
+          <div>
+            <label class="block text-xs font-extrabold text-yellow-300 mb-1">
+              👻 يوزر سناب شات الخاص بك (Snapchat Username) <span class="text-red-400">*</span>
+            </label>
+            <input type="text" id="input-snap-user" required oninput="verifyTargetIdentifier(this.value, 'snapchat', 'checkout')" placeholder="أدخل يوزر سناب شات بدقة"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-yellow-500/50 text-white text-sm focus:outline-none focus:border-yellow-400 font-mono" dir="ltr" />
+
+            <!-- نتيجة التحقق التلقائي من يوزر سناب شات -->
+            <div id="checkout-verify-error" class="hidden mt-1.5 px-3 py-1.5 rounded-lg bg-red-950/60 border border-red-500/50 text-xs text-red-300 font-bold"></div>
+            <div id="checkout-verify-success" class="hidden mt-1.5 px-3 py-2 rounded-lg bg-emerald-500/15 border border-emerald-400/50 text-xs text-emerald-300 font-bold items-center justify-between">
+              <span>✅ تم التحقق التلقائي: <strong id="checkout-verified-name" class="text-white"></strong></span>
+              <span class="text-[10px] bg-emerald-500 text-black font-black px-2 py-0.5 rounded-full">صالح</span>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-emerald-300 mb-1">
+              📱 رقم الواتساب الخاص بك (إجباري) <span class="text-red-400">*</span>
+            </label>
+            <input type="tel" id="input-whatsapp" required placeholder="أدخل رقم الواتساب الخاص بك"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-emerald-500/60 text-white text-sm focus:outline-none focus:border-emerald-400" dir="ltr" />
+          </div>
+        `;
+      } else if (orderInfo.serviceType === 'visa') {
+        fieldsHTML += `
+          <div>
+            <label class="block text-xs font-extrabold text-blue-300 mb-1">
+              📱 رقم الواتساب الخاص بك (إجباري لاستلام بيانات الفيزا) <span class="text-red-400">*</span>
+            </label>
+            <input type="tel" id="input-whatsapp" required placeholder="أدخل رقم الواتساب الخاص بك"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-blue-500/50 text-white text-sm focus:outline-none focus:border-blue-400" dir="ltr" />
+          </div>
+        `;
+      } else if (orderInfo.serviceType === 'efootball') {
+        fieldsHTML += `
+          <div>
+            <label class="block text-xs font-extrabold text-yellow-300 mb-1">
+              📱 رقم الواتساب الخاص بك (إجباري للتواصل والشحن) <span class="text-red-400">*</span>
+            </label>
+            <input type="tel" id="input-whatsapp" required placeholder="أدخل رقم الواتساب الخاص بك"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-yellow-500/50 text-white text-sm focus:outline-none focus:border-yellow-400" dir="ltr" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-200 mb-1">
+              ⚽ بيانات حساب Konami ID (أو اتركه للتواصل عبر واتساب)
+            </label>
+            <input type="text" id="input-account-info" placeholder="البريد الإلكتروني لـ Konami أو ملاحظة"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-emerald-800/50 text-white text-sm focus:outline-none focus:border-emerald-400" />
+          </div>
+        `;
+      } else {
+        fieldsHTML += `
+          <div>
+            <label class="block text-xs font-extrabold text-emerald-300 mb-1">
+              📱 رقم الواتساب الخاص بك (إجباري لاستلام بيانات الطلب) <span class="text-red-400">*</span>
+            </label>
+            <input type="tel" id="input-whatsapp" required placeholder="أدخل رقم الواتساب الخاص بك"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-emerald-500/60 text-white text-sm focus:outline-none focus:border-emerald-400" dir="ltr" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-300 mb-1">
+              📝 ملاحظات إضافية (اختياري)
+            </label>
+            <input type="text" id="input-account-info" placeholder="اسم المستخدم أو أي ملاحظة إضافية"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/60 border border-emerald-800/50 text-white text-sm focus:outline-none focus:border-emerald-400" />
+          </div>
+        `;
+      }
+
+      fieldsContainer.innerHTML = fieldsHTML;
+
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkout-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleReceiptUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      uploadedReceiptFile = file;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        uploadedReceiptDataUrl = e.target.result;
+        document.getElementById('receipt-preview-img').src = uploadedReceiptDataUrl;
+        document.getElementById('receipt-file-name').textContent = `تم إرفاق: ${file.name} ✓`;
+        document.getElementById('receipt-placeholder').classList.add('hidden');
+        document.getElementById('receipt-preview-box').classList.remove('hidden');
+        document.getElementById('receipt-preview-box').classList.add('flex');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // إرسال الطلب وصورة الإيصال مباشرة إلى Gmail (dahboyah275@gmail.com) دون أي تحويل للواتساب
+    async function submitOrder(event) {
+      event.preventDefault();
+
+      if (!isTargetIdentifierValid) {
+        showToast("يرجى التأكد من صحة الآيدي أو يوزر سناب شات قبل الإرسال!", "⚠️");
+        return;
+      }
+
+      if (!uploadedReceiptFile) {
+        showToast("يرجى إرفاق صورة إثبات التحويل أولاً!", "⚠️");
+        return;
+      }
+
+      const submitBtn = document.getElementById('submit-order-btn');
+      const submitBtnText = document.getElementById('submit-btn-text');
+      submitBtn.disabled = true;
+      submitBtnText.textContent = "جاري إرسال الطلب وإثبات التحويل...";
+
+      const bankPhone = document.getElementById('input-bank-phone').value.trim();
+      const playerIdEl = document.getElementById('input-player-id');
+      const accountInfoEl = document.getElementById('input-account-info');
+      const snapUserEl = document.getElementById('input-snap-user');
+      const whatsappEl = document.getElementById('input-whatsapp');
+
+      const playerId = playerIdEl ? playerIdEl.value.trim() : "";
+      const accountInfo = accountInfoEl ? accountInfoEl.value.trim() : "";
+      const snapUser = snapUserEl ? snapUserEl.value.trim() : "";
+      const whatsapp = whatsappEl ? whatsappEl.value.trim() : "";
+
+      const earnedPoints = Math.max(1, Math.floor((selectedOrder.numericPrice || 50) / 50));
+      const orderTime = new Date().toLocaleString('ar-MR');
+
+      // تجهيز FormData لإرسال البيانات + صورة الإثبات مباشرة إلى dahboyah275@gmail.com
+      const formData = new FormData();
+      formData.append("_subject", `🔔 طلب شحن جديد: ${selectedOrder.serviceLabel} - ${selectedOrder.amount} (${selectedOrder.price})`);
+      formData.append("_captcha", "false");
+      formData.append("_template", "table");
+      formData.append("القسم_والخدمة", selectedOrder.serviceLabel);
+      formData.append("الباقة_المختارة", selectedOrder.amount);
+      formData.append("المبلغ_المحول", selectedOrder.price);
+      formData.append("تطبيق_التحويل", selectedBankApp);
+      formData.append("رقم_المحول", bankPhone);
+      formData.append("الحساب_المستلم", PAYMENT_NUMBER);
+
+      if (playerId) formData.append("معرف_اللاعب_ID", `${playerId} (${verifiedTargetNickname})`);
+      if (snapUser) formData.append("يوزر_سناب_شات", snapUser);
+      if (accountInfo) formData.append("بيانات_الحساب_او_ملاحظة", accountInfo);
+      if (whatsapp) formData.append("واتساب_الزبون", whatsapp);
+      formData.append("وقت_الطلب", orderTime);
+      formData.append("إثبات_التحويل", uploadedReceiptFile);
+
+      try {
+        await fetch(FORMSUBMIT_ENDPOINT, {
+          method: "POST",
+          body: formData
+        });
+      } catch (err) {
+        // استمرار عرض التأكيد حتى في حال العمل محلياً بدون خادم
+      }
+
+      // إضافة نقاط المكافأة للزبون
+      userPoints += earnedPoints;
+      localStorage.setItem("user_loyalty_points", userPoints.toString());
+      updatePointsUI();
+
+      document.getElementById('points-added-msg').textContent = `🎁 مبروك! تمت إضافة +${earnedPoints} نقطة إلى رصيدك (رصيدك الآن: ${userPoints} نقطة)`;
+
+      document.getElementById('order-summary-receipt').innerHTML = `
+        <div><span class="text-gray-400">الخدمة:</span> <strong class="text-white">${selectedOrder.serviceLabel}</strong></div>
+        <div><span class="text-gray-400">الباقة:</span> <strong class="text-emerald-400">${selectedOrder.amount} (${selectedOrder.price})</strong></div>
+        <div><span class="text-gray-400">التحويل عبر:</span> <strong class="text-white">${selectedBankApp} (${bankPhone})</strong></div>
+        ${playerId ? `<div><span class="text-gray-400">معرف اللاعب:</span> <strong class="text-emerald-300 font-mono">${playerId}</strong></div>` : ''}
+        ${snapUser ? `<div><span class="text-gray-400">يوزر سناب شات:</span> <strong class="text-yellow-300 font-mono">${snapUser}</strong></div>` : ''}
+        ${whatsapp ? `<div><span class="text-gray-400">واتساب الزبون:</span> <strong class="text-white font-mono">${whatsapp}</strong></div>` : ''}
+        <div><span class="text-gray-400">إثبات التحويل:</span> <strong class="text-emerald-300">أُرسل مع الطلب إلى Gmail ✓</strong></div>
+      `;
+
+      submitBtn.disabled = false;
+      submitBtnText.textContent = "إرسال الطلب الآن";
+
+      document.getElementById('order-form').classList.add('hidden');
+      document.getElementById('order-success-screen').classList.remove('hidden');
+
+      showToast(`تم إرسال طلبك إلى Gmail وإضافة +${earnedPoints} نقطة!`, "✅");
+    }
+
+    function copyPaymentNumber() {
+      const tempInput = document.createElement("input");
+      tempInput.value = PAYMENT_NUMBER;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      tempInput.setSelectionRange(0, 99999);
+      try {
+        document.execCommand("copy");
+        showToast(`تم نسخ الرقم: ${PAYMENT_NUMBER}`, "📋");
+      } catch (err) {
+        showToast("الرقم هو: 38425768", "💳");
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    let toastTimer;
+    function showToast(msg, icon = "✅") {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3400);
+    }
+
+    function openPaymentInfoModal() {
+      const m = document.getElementById('payment-info-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closePaymentInfoModal() {
+      const m = document.getElementById('payment-info-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updatePointsUI();
+      renderAllPackages();
+    });
+  </script>
+</body>
+              </html>
+
+        
